@@ -11,14 +11,15 @@ proprietary license, and user documentation for **MCPGate** — an enterprise-gr
 MCP bridge and agent server written in Go. Each release page uses the matching
 version section from [`CHANGELOG.md`](CHANGELOG.md).
 
-### v1.13.0 highlights
+### v1.14.0 highlights
 
-- **Manage upstreams from the dashboard:** a new Upstreams page creates, edits, enables, deletes, and tests trusted `boost.upstreams` definitions (stdio, `streamable_http`, `sse`). Off by default behind the global-only `dashboard.allowUpstreamEdit` flag; every edit is validated whole, saved atomically, and rolled back if the reload is rejected.
-- **Safer defaults (breaking):** 38 rarely-used built-in tools (ADB, package installers, image/archive tools, remote git verbs, `python_exec`, `web_search`) are now off by default. Re-enable individual ones with the global `tools.enabledDefaults`.
-- **Workspace config can only tighten (breaking):** a repository-local config can add tool disables and narrow allowlists but can no longer loosen global deny lists or a global category cap.
-- **Batch limits you control:** `limits.maxBatchOperations` now defaults to unlimited, and the new `limits.maxBatchDuration` bounds a batch's wall-clock time, with termination reasons on skipped operations.
-- **Hardened sessions and transport:** atomic config reload, stricter session limits, bounded request and response buffers, and a broad security pass over path, argument, OAuth, proxy-header, and admin-socket handling.
-- **Doctor and dashboard polish:** new `tool-defaults` and `batch-policy` doctor checks, a server picker on the Memory page, human-friendly audit durations, and clearer workspace-config errors.
+- **Leaner task tools:** `get_tasks` fetches up to 50 tasks in one call, and task tools now return a compact summary with a counts block by default (`detail=full` restores the whole record). `update_task` can `append_description` without re-sending the text, and task fields have hard size caps.
+- **Safe dashboard task edits:** the task dialog now sends only what you changed and carries an optimistic-concurrency guard, so a stale form can no longer overwrite a concurrent change. On a conflict it stays open with your edits and offers reload or overwrite.
+- **Trace ids in audit and logs:** a valid W3C `traceparent` (from `_meta` or the HTTP header) puts its trace id on audit rows and log lines. Remote upstreams no longer receive trace context unless you set the global-only `boost.forwardTraceContextToRemote`.
+- **Doctor catches what blocks startup:** eight new `doctor` checks and a stricter `config validate` now flag configurations `serve` would refuse, with `doctor --bind` to choose the address tested.
+- **New read-only git tools:** `git_ignore` and `git_config` inspect ignore rules and repository config without any write path.
+- **Reliability fixes:** background-command handle retention and process-group cleanup, query-bound paging cursors, a valid JSON 404 for unknown session ids, and `limits.killGraceMs` to tune the stop grace period.
+- **Dashboard:** health-check and admission cards on the home page, a paginated Servers page, and clearer audit and refresh controls.
 
 
 > ## Open-source at 1,000 stars

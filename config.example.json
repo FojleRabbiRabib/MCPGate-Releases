@@ -69,6 +69,7 @@
     // "commandTimeout": 30000,   // ms     — subprocess fallback and hard ceiling
     // "maxBatchOperations": 10,  // count  — tighten-only, must not exceed global cap
     // "maxBatchDuration": 15000, // ms     — tighten-only wall-clock budget, must not exceed global cap
+    // "maxBackgroundTimeout": 600000, // ms — tighten-only background execute_command ceiling, may only lower the global value
     // "batchOutputLimit": 524288, // bytes — batch_execute aggregate response cap
     // "executionMemory": {
     //   "enforcement": "hard-required", // may only strengthen inherited posture

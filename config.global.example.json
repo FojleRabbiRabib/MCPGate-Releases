@@ -20,6 +20,12 @@
     "degradeOnUpstreamFailure": true,
     "conflictStrategy": "error",     // error | local-first
     "allowedEnvironmentVariables": ["PROJECT_TOKEN"],
+    // Global-only (default false). Stdio upstreams always receive the client's
+    // W3C trace context (_meta traceparent, tracestate, baggage). When false,
+    // MCPGate removes those three keys before writing to a remote streamable_http
+    // or sse upstream, because a remote service is outside your trust boundary and
+    // baggage can carry arbitrary caller data. Set true to propagate them.
+    "forwardTraceContextToRemote": false,
     "upstreams": {
       "project": {
         "enabled": false,             // definitions do not auto-attach unless explicitly enabled
@@ -130,10 +136,13 @@
     "maxFileSize": 10485760,   // Max readable/writable file size in bytes (10 MB)
     "outputLimit": 153600,     // Per-tool output truncation threshold in bytes (150 KB)
     "commandTimeout": 60000,   // Subprocess fallback and hard ceiling in milliseconds
+    "killGraceMs": 250,        // Fixed wait in ms after SIGTERM, held even if the command exits at once, before its process group is force-killed (50 to 10000, global-only)
     "idleTimeout": 600000,     // Bridge session idle timeout in milliseconds (10 min)
     "shutdownTimeout": 15000,  // Graceful-shutdown wait in milliseconds
     "maxBatchOperations": 15,  // Max operations per batch_execute call (0 = unlimited, the default)
     "maxBatchDuration": 0,     // Wall-clock budget in ms per batch_execute call (0 = unlimited, the default)
+    "maxBackgroundTimeout": 1800000,   // Ceiling and default in ms for execute_command background=true (0 = built-in 30 min, never unlimited)
+    "backgroundTerminalTTL": 900000,   // How long in ms a finished background command stays pollable via get_result (0 = built-in 15 min)
     "batchOutputLimit": 921600, // Batch aggregate response byte cap (900 KB)
 
     // Process-tree memory budgets in bytes. Zero means unlimited. "auto" uses
